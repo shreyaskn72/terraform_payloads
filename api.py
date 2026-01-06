@@ -1,6 +1,8 @@
 from flask import Flask, jsonify, request
 import os
 from tfvars_parser import load_tfvars, build_payload
+import json
+from flask import Response
 
 app = Flask(__name__)
 
@@ -34,7 +36,10 @@ def get_simple_payload():
 
     try:
         payload = load_tfvars(file_name)
-        return jsonify(payload)
+        return Response(
+            json.dumps(payload, indent=4),
+            mimetype="application/json"
+        )
     except FileNotFoundError as e:
         return jsonify({"error": str(e)}), 404
 
